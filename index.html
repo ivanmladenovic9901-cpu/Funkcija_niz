@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test: JavaScript – Nizovi i funkcije</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-hover: #1d4ed8;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 50px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+      padding: 30px;
+      margin-bottom: 20px;
+      border: 1px solid #e2e8f0;
+    }
+
+    h1 {
+      color: var(--primary);
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 1.3rem;
+      margin-bottom: 15px;
+      color: var(--primary);
+    }
+
+    p {
+      color: var(--muted);
+      margin-bottom: 15px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label.field-label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .btn {
+      background-color: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-success {
+      background-color: var(--success);
+      width: 100%;
+      font-size: 1.1rem;
+      padding: 15px;
+    }
+
+    .btn-success:hover {
+      background-color: #15803d;
+    }
+
+    /* Lepljivo zaglavlje tokom testa */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #1e293b;
+      color: #fff;
+      padding: 14px 25px;
+      border-radius: 0 0 12px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .timer {
+      font-size: 1.2rem;
+      font-weight: 700;
+      background: #334155;
+      padding: 6px 14px;
+      border-radius: 6px;
+      color: #38bdf8;
+    }
+
+    .timer.danger {
+      background: #7f1d1d;
+      color: #fca5a5;
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+
+    .pitanje-kartica {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 22px 25px;
+      margin-bottom: 20px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      transition: border-color 0.2s;
+    }
+
+    .pitanje-kartica.odgovoreno {
+      border-left: 5px solid var(--primary);
+    }
+
+    .pitanje-tekst {
+      font-size: 1.08rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 12px 15px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 0.92rem;
+      margin: 10px 0 14px 0;
+      line-height: 1.4;
+    }
+
+    code {
+      font-family: 'Consolas', 'Courier New', monospace;
+      background: #e2e8f0;
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-size: 0.92em;
+    }
+
+    .opcije-lista {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opcija-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 15px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+      background: #f8fafc;
+    }
+
+    .opcija-label:hover {
+      background: #eff6ff;
+      border-color: #93c5fd;
+    }
+
+    .opcija-label input[type="radio"] {
+      margin-top: 4px;
+      transform: scale(1.2);
+      cursor: pointer;
+    }
+
+    .opcija-label.izabrana {
+      background: #dbeafe;
+      border-color: var(--primary);
+      font-weight: 500;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Rezultati */
+    .rezultat-zaglavlje {
+      text-align: center;
+      padding: 25px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      margin-bottom: 25px;
+    }
+
+    .ocena-bedz {
+      display: inline-block;
+      font-size: 2.2rem;
+      font-weight: 800;
+      padding: 10px 28px;
+      border-radius: 12px;
+      color: #fff;
+      margin: 10px 0;
+    }
+
+    .pregled-stavka {
+      padding: 18px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      border-left: 5px solid;
+      background: #fff;
+      border-top: 1px solid #e2e8f0;
+      border-right: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .pregled-tacno {
+      border-left-color: var(--success);
+    }
+
+    .pregled-netacno {
+      border-left-color: var(--danger);
+    }
+
+    .objasnjenje {
+      margin-top: 10px;
+      padding: 10px 14px;
+      background: #f1f5f9;
+      border-radius: 6px;
+      font-size: 0.93rem;
+      color: #334155;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ZAGLAVLJE TESTA (prikazuje se samo tokom rada testa) -->
+  <div id="test-header" class="sticky-header hidden">
+    <div>
+      <strong id="prikaz-ucenika">Učenik</strong> | <span id="brojac-odgovorenih">Odgovoreno: 0 / 15</span>
+    </div>
+    <div id="tajmer" class="timer">06:00</div>
+  </div>
+
+  <div class="container">
+    <!-- EKRAN 1: POČETAK -->
+    <div id="ekran-pocetak" class="card">
+      <h1>Web programiranje – JavaScript</h1>
+      <h2>Provera znanja: Nizovi i funkcije</h2>
+      <p>
+        Test sadrži <strong>15 nasumično izabranih pitanja</strong> iz baze od 40 pitanja. 
+        Sva pitanja su prikazana na jednoj stranici. Vreme za izradu testa je <strong>8 minuta</strong>.
+      </p>
+      <div class="form-group">
+        <label class="field-label" for="ime-ucenika">Ime i prezime učenika / odeljenje:</label>
+        <input type="text" id="ime-ucenika" placeholder="Unesite ime, prezime i odeljenje (npr. Marko Marković III-2)">
+      </div>
+      <button class="btn" onclick="zapocniTest()">Započni test</button>
+    </div>
+
+    <!-- EKRAN 2: SVA PITANJA NA JEDNOJ STRANI -->
+    <div id="ekran-test" class="hidden">
+      <div id="lista-svih-pitanja"></div>
+      <div class="card">
+        <button class="btn btn-success" onclick="potvrdiPredaju()">Završi i predaj test</button>
+      </div>
+    </div>
+
+    <!-- EKRAN 3: REZULTATI I PREGLED -->
+    <div id="ekran-rezultati" class="card hidden">
+      <div class="rezultat-zaglavlje">
+        <h2>Rezultat testa</h2>
+        <p id="rez-ucenik" style="font-size: 1.1rem; font-weight: 600; color: #0f172a;"></p>
+        <div id="rez-ocena" class="ocena-bedz">Ocena: 5</div>
+        <p id="rez-statistika" style="font-size: 1.1rem; margin-top: 8px;"></p>
+        <button class="btn" onclick="location.reload()">Novi pokušaj</button>
+      </div>
+      <h3>Detaljan pregled odgovora:</h3>
+      <div id="pregled-odgovora" style="margin-top: 15px;"></div>
+    </div>
+  </div>
+
+  <script>
+    // BAZA OD 40 PITANJA (Nizovi i funkcije u JavaScript-u)
+    const bazaPitanja = [
+      {
+        tekst: "Šta je niz (Array) u programskom jeziku JavaScript po svom tipu?",
+        opcije: [
+          { tekst: "Specijalna vrsta objekta (složena struktura podataka)", tacno: true },
+          { tekst: "Primitivna promenljiva koja čuva isključivo jedan broj", tacno: false },
+          { tekst: "Logički operator za poređenje dve vrednosti", tacno: false },
+          { tekst: "Ugrađena petlja za ponavljanje naredbi", tacno: false }
+        ],
+        objasnjenje: "U JavaScript-u je niz specijalna vrsta objekta koja omogućava čuvanje više vrednosti pod jednim imenom."
+      },
+      {
+        tekst: "Koja je glavna namena niza u JavaScript-u?",
+        opcije: [
+          { tekst: "Čuvanje kolekcije (skupa) više vrednosti unutar jedne promenljive", tacno: true },
+          { tekst: "Automatsko stilizovanje HTML elemenata na veb stranici", tacno: false },
+          { tekst: "Povezivanje eksternog CSS fajla sa dokumentom", tacno: false },
+          { tekst: "Zatvaranje trenutnog prozora veb pregledača", tacno: false }
+        ],
+        objasnjenje: "Niz služi da pod jednim nazivom promenljive sačuvamo veći broj povezanih podataka."
+      },
+      {
+        tekst: "Koje tipove podataka možemo smestiti u jedan JavaScript niz?",
+        opcije: [
+          { tekst: "Brojeve, stringove, logičke vrednosti, objekte, pa čak i druge nizove", tacno: true },
+          { tekst: "Isključivo cele brojeve (integer vrednosti)", tacno: false },
+          { tekst: "Samo tekstualne podatke (stringove) iste dužine", tacno: false },
+          { tekst: "Samo logičke vrednosti true i false", tacno: false }
+        ],
+        objasnjenje: "Elementi niza mogu biti brojevi, tekst (stringovi), logičke vrednosti, objekti, funkcije i drugi nizovi."
+      },
+      {
+        tekst: "Da li u isti niz u JavaScript-u možemo smestiti promenljive različitog tipa?",
+        opcije: [
+          { tekst: "Da, JavaScript nizovi mogu istovremeno sadržati različite tipove podataka", tacno: true },
+          { tekst: "Ne, svi elementi moraju biti istog tipa kao prvi element", tacno: false },
+          { tekst: "Samo ako se koristi ključna reč strict", tacno: false },
+          { tekst: "Samo ako se niz definiše bez uglastih zagrada", tacno: false }
+        ],
+        objasnjenje: "JavaScript je dinamički tipiziran jezik, pa isti niz može sadržati npr. [10, 'tekst', true]."
+      },
+      {
+        tekst: "Kako se pravilno definiše niz <code>niz_Brojeva</code> sa elementima 2, 4, 6, 8, 10 pomoću literala niza?",
+        opcije: [
+          { tekst: "var niz_Brojeva = [2, 4, 6, 8, 10];", tacno: true },
+          { tekst: "var niz_Brojeva = {2, 4, 6, 8, 10};", tacno: false },
+          { tekst: "var niz_Brojeva = (2, 4, 6, 8, 10);", tacno: false },
+          { tekst: "array niz_Brojeva = <2, 4, 6, 8, 10>;", tacno: false }
+        ],
+        objasnjenje: "U JavaScript-u se elementi niza navode unutar uglastih zagrada [ ], odvojeni zarezima."
+      },
+      {
+        tekst: "Kako glasi opšta definicija dinamičkog niza pomoću ključne reči <code>new</code>?",
+        opcije: [
+          { tekst: "var nazivNiza = new Array();", tacno: true },
+          { tekst: "var nazivNiza = new List[];", tacno: false },
+          { tekst: "var nazivNiza = create Array{};", tacno: false },
+          { tekst: "new Array = var nazivNiza();", tacno: false }
+        ],
+        objasnjenje: "Dinamički niz se kreira pomoću konstruktora: var nazivNiza = new Array();"
+      },
+      {
+        tekst: "Koja je razlika između indeksa i rednog broja elementa u nizu?",
+        opcije: [
+          { tekst: "Indeks počinje od 0, pa je uvek za 1 manji od rednog broja elementa", tacno: true },
+          { tekst: "Indeks počinje od 1, a redni broj počinje od 0", tacno: false },
+          { tekst: "Indeks i redni broj su uvek potpuno identični brojevi", tacno: false },
+          { tekst: "Indeks se piše slovima, a redni broj rimskim brojevima", tacno: false }
+        ],
+        objasnjenje: "Prvi element niza ima redni broj 1, ali mu je indeks 0 (indeks = redni broj - 1)."
+      },
+      {
+        tekst: "Šta dobijamo kao rezultat kada upotrebimo svojstvo <code>niz.length</code>?",
+        opcije: [
+          { tekst: "Ukupan broj elemenata u nizu (dužinu niza)", tacno: true },
+          { tekst: "Vrednost poslednjeg elementa u nizu", tacno: false },
+          { tekst: "Zbir svih brojeva koji se nalaze u nizu", tacno: false },
+          { tekst: "Indeks prvog elementa u nizu", tacno: false }
+        ],
+        objasnjenje: "Svojstvo .length (paziti na pravopis: g-t-h) vraća ukupan broj elemenata u nizu."
+      },
+      {
+        tekst: "Zašto izraz <code>niz.lenght</code> u JavaScript-u vraća <code>undefined</code>?",
+        opcije: [
+          { tekst: "Zbog pogrešno napisanog naziva svojstva (ispravno je .length)", tacno: true },
+          { tekst: "Zato što niz nema dovoljno elemenata", tacno: false },
+          { tekst: "Zato što se dužina niza dobija funkcijom size()", tacno: false },
+          { tekst: "Zato što svojstvo radi samo nad stringovima", tacno: false }
+        ],
+        objasnjenje: "Česta greška u kucanju je 'lenght' umesto ispravnog 'length'."
+      },
+      {
+        tekst: "Koja linija koda za niz <code>var niz = [2, 3, 7, 9, 10];</code> ispisuje poruku <em>'Vas niz ima 5 elemenata'</em>?",
+        opcije: [
+          { tekst: "document.write('Vas niz ima ' + niz.length + ' elemenata');", tacno: true },
+          { tekst: "document.write('Vas niz ima ' + niz.count + ' elemenata');", tacno: false },
+          { tekst: "print('Vas niz ima ' + niz[5] + ' elemenata');", tacno: false },
+          { tekst: "document.write('Vas niz ima ' + length(niz) + ' elemenata');", tacno: false }
+        ],
+        objasnjenje: "Spajanjem teksta i svojstva niz.length dobija se traženi ispis na ekranu."
+      },
+      {
+        tekst: "Šta radi sledeća funkcija?<pre>function zbir(niz) {\n  var s = 0, i = 0;\n  while (i < niz.length) {\n    s = s + niz[i];\n    i = i + 1;\n  }\n  return s;\n}</pre>",
+        opcije: [
+          { tekst: "Izračunava i vraća zbir svih elemenata prosleđenog niza", tacno: true },
+          { tekst: "Pronalazi najveći element u prosleđenom nizu", tacno: false },
+          { tekst: "Broji koliko parnih brojeva ima u nizu", tacno: false },
+          { tekst: "Briše sve elemente iz niza jedan po jedan", tacno: false }
+        ],
+        objasnjenje: "Petlja prolazi od indeksa 0 do kraja niza i sabira svaki element niz[i] u promenljivu s."
+      },
+      {
+        tekst: "Ako niz <code>niz</code> ima 20 elemenata, kako pristupamo (dohvatamo) njegovom <strong>petom</strong> elementu?",
+        opcije: [
+          { tekst: "niz[4]", tacno: true },
+          { tekst: "niz[5]", tacno: false },
+          { tekst: "niz(5)", tacno: false },
+          { tekst: "niz[6]", tacno: false }
+        ],
+        objasnjenje: "Pošto indeksiranje kreće od 0, peti element po redu nalazi se na indeksu 4."
+      },
+      {
+        tekst: "Koji indeks ima poslednji element niza koji ukupno ima 20 elemenata?",
+        opcije: [
+          { tekst: "19", tacno: true },
+          { tekst: "20", tacno: false },
+          { tekst: "21", tacno: false },
+          { tekst: "18", tacno: false }
+        ],
+        objasnjenje: "Indeksi idu od 0 do length - 1, pa je poslednji indeks 20 - 1 = 19."
+      },
+      {
+        tekst: "Za niz <code>var brojevi = [1, 7, 5, 2, 9];</code>, šta radi metoda <code>brojevi.pop()</code>?",
+        opcije: [
+          { tekst: "Uklanja poslednji element (9) iz niza i vraća njegovu vrednost", tacno: true },
+          { tekst: "Uklanja prvi element (1) iz niza", tacno: false },
+          { tekst: "Dodaje novi element na početak niza", tacno: false },
+          { tekst: "Sortira elemente niza u opadajućem redosledu", tacno: false }
+        ],
+        objasnjenje: "Metoda .pop() skida poslednji element sa kraja niza i vraća ga."
+      },
+      {
+        tekst: "Za niz <code>var brojevi = [1, 7, 5, 2, 9];</code>, šta radi metoda <code>brojevi.sort()</code>?",
+        opcije: [
+          { tekst: "Sortira (uređuje) elemente niza po rastućem redosledu", tacno: true },
+          { tekst: "Briše sve duplikate iz niza", tacno: false },
+          { tekst: "Izračunava prosečnu vrednost elemenata niza", tacno: false },
+          { tekst: "Pretvara niz u jedan tekstualni podatak", tacno: false }
+        ],
+        objasnjenje: "Metoda .sort() uređuje elemente niza (za jednocifrene brojeve daje [1, 2, 5, 7, 9])."
+      },
+      {
+        tekst: "Koja for petlja ispravno prolazi kroz sve elemente niza <code>broj = [4, 2, 7, 12, 45, 98, 123]</code>?",
+        opcije: [
+          { tekst: "for (var i = 0; i < broj.length; i++) { document.write(broj[i] + ' '); }", tacno: true },
+          { tekst: "for (var i = 1; i <= broj.length; i++) { document.write(broj[i] + ' '); }", tacno: false },
+          { tekst: "for (var i = 0; i <= broj.length; i++) { document.write(broj[i] + ' '); }", tacno: false },
+          { tekst: "for (var i = 0; i < broj; i++) { document.write(i); }", tacno: false }
+        ],
+        objasnjenje: "Petlja kreće od i = 0 i ide strogo manje od broj.length (i < broj.length)."
+      },
+      {
+        tekst: "Kako se u algoritmu za traženje <strong>najmanjeg elementa niza</strong> inicijalizuje promenljiva <code>min</code> pre petlje?",
+        opcije: [
+          { tekst: "var min = niz[0];", tacno: true },
+          { tekst: "var min = 0;", tacno: false },
+          { tekst: "var min = niz.length;", tacno: false },
+          { tekst: "var min = -1;", tacno: false }
+        ],
+        objasnjenje: "Početna pretpostavka je da je prvi element niza (niz[0]) najmanji, a zatim se poredi sa ostalima."
+      },
+      {
+        tekst: "Koji uslov unutar petlje proverava da li je tekući element <code>niz[i]</code> manji od trenutnog minimuma <code>min</code>?",
+        opcije: [
+          { tekst: "if (niz[i] < min) { min = niz[i]; }", tacno: true },
+          { tekst: "if (niz[i] > min) { min = niz[i]; }", tacno: false },
+          { tekst: "if (i < min) { min = i; }", tacno: false },
+          { tekst: "if (niz[0] < niz[i]) { min = niz[0]; }", tacno: false }
+        ],
+        objasnjenje: "Ako je element na poziciji i manji od dosadašnjeg min, promenljiva min dobija vrednost niz[i]."
+      },
+      {
+        tekst: "Kako se definiše niz <code>niz_Brojeva</code> koji ima 7 elemenata (1, 4, 6, 7, 8, 9, 10)?",
+        opcije: [
+          { tekst: "var niz_Brojeva = [1, 4, 6, 7, 8, 9, 10];", tacno: true },
+          { tekst: "var niz_Brojeva[7] = {1, 4, 6, 7, 8, 9, 10};", tacno: false },
+          { tekst: "var niz_Brojeva = new Array[1, 4, 6, 7, 8, 9, 10];", tacno: false },
+          { tekst: "var niz_Brojeva = (1; 4; 6; 7; 8; 9; 10);", tacno: false }
+        ],
+        objasnjenje: "Pravilna sintaksa u JS-u je var niz_Brojeva = [1, 4, 6, 7, 8, 9, 10];"
+      },
+      {
+        tekst: "Čemu služi funkcija u programiranju?",
+        opcije: [
+          { tekst: "Imenovani blok koda koji izvršava određeni zadatak i može se pozivati više puta", tacno: true },
+          { tekst: "Promenljiva koja služi samo za čuvanje decimalnih brojeva", tacno: false },
+          { tekst: "HTML oznaka za kreiranje tabela na veb stranici", tacno: false },
+          { tekst: "Naredba koja trajno briše promenljive iz memorije", tacno: false }
+        ],
+        objasnjenje: "Funkcija grupiše naredbe u logičku celinu koju možemo pozvati kad god nam je potrebna."
+      },
+      {
+        tekst: "Kako glasi opšta sintaksa definicije funkcije u JavaScript-u?",
+        opcije: [
+          { tekst: "function imeFunkcije(parametar1, parametar2) { // naredbe }", tacno: true },
+          { tekst: "def imeFunkcije(parametar1, parametar2): { // naredbe }", tacno: false },
+          { tekst: "void function imeFunkcije[parametar1, parametar2] { // naredbe }", tacno: false },
+          { tekst: "function = imeFunkcije(parametar1, parametar2);", tacno: false }
+        ],
+        objasnjenje: "Funkcija se definiše ključnom rečju function, imenom funkcije, zagradama za parametre i vitičastim zagradama."
+      },
+      {
+        tekst: "Šta predstavlja naredba <code>return</code> unutar funkcije?",
+        opcije: [
+          { tekst: "Prekida izvršavanje funkcije i vraća izračunatu vrednost mestu poziva", tacno: true },
+          { tekst: "Ponovo pokreće funkciju od prve linije koda", tacno: false },
+          { tekst: "Ispisuje poruku u iskačućem alert prozoru", tacno: false },
+          { tekst: "Traži od korisnika unos podataka preko tastature", tacno: false }
+        ],
+        objasnjenje: "Naredba return vraća rezultat rada funkcije i odmah završava njeno izvršavanje."
+      },
+      {
+        tekst: "Koja je razlika između <strong>parametara</strong> i <strong>argumenata</strong> funkcije?",
+        opcije: [
+          { tekst: "Parametri su promenljive u definiciji funkcije, a argumenti su stvarne vrednosti pri pozivu", tacno: true },
+          { tekst: "Parametri su brojevi, a argumenti su uvek tekstualni podaci", tacno: false },
+          { tekst: "Argumenti se pišu u definiciji funkcije, a parametri pri pozivu funkcije", tacno: false },
+          { tekst: "Nema nikakve razlike, oba pojma označavaju naredbu return", tacno: false }
+        ],
+        objasnjenje: "Parametri su imena u zaglavlju funkcije (npr. a, b), dok su argumenti konkretne vrednosti koje prosleđujemo (npr. 5, 3)."
+      },
+      {
+        tekst: "Kako se poziva funkcija <code>pozdrav()</code> koja nema parametre?",
+        opcije: [
+          { tekst: "pozdrav();", tacno: true },
+          { tekst: "call pozdrav;", tacno: false },
+          { tekst: "function pozdrav();", tacno: false },
+          { tekst: "return pozdrav[];", tacno: false }
+        ],
+        objasnjenje: "Funkcija se poziva navođenjem njenog imena i oblih zagrada: pozdrav();"
+      },
+      {
+        tekst: "Koja pravila važe prilikom davanja imena funkcijama i promenljivama u JavaScript-u?",
+        opcije: [
+          { tekst: "Može sadržati slova, cifre, _ i $, ali ne sme početi cifrom niti sadržati razmak", tacno: true },
+          { tekst: "Ime funkcije obavezno mora početi brojem ili crticom (-)", tacno: false },
+          { tekst: "Dozvoljeno je koristiti razmake i znakove ?, !, # u imenu", tacno: false },
+          { tekst: "Ime funkcije sme biti rezervisana reč kao što je var ili return", tacno: false }
+        ],
+        objasnjenje: "Dozvoljeni znakovi su slova, brojevi, donja crta (_) i znak dolara ($), s tim da prvi znak ne sme biti cifra."
+      },
+      {
+        tekst: "Koji od ponuđenih naziva funkcije je <strong>neispravan</strong> u JavaScript-u?",
+        opcije: [
+          { tekst: "2_zbirBrojeva", tacno: true },
+          { tekst: "zbir_Brojeva", tacno: false },
+          { tekst: "$izracunajZbir", tacno: false },
+          { tekst: "_proizvod2Broja", tacno: false }
+        ],
+        objasnjenje: "Naziv funkcije ili promenljive nikada ne sme početi cifrom (2_zbirBrojeva je sintaksna greška)."
+      },
+      {
+        tekst: "Šta radi sledeća funkcija?<pre>function moja_Funkcija(a, b) {\n  var c = a / b;\n  return c;\n}</pre>",
+        opcije: [
+          { tekst: "Deli prvi parametar (a) drugim parametrom (b) i vraća rezultat deljenja", tacno: true },
+          { tekst: "Množi parametre a i b i ispisuje rezultat na ekranu", tacno: false },
+          { tekst: "Oduzima parametar b od parametra a", tacno: false },
+          { tekst: "Pronalazi ostatak pri deljenju brojeva a i b", tacno: false }
+        ],
+        objasnjenje: "Operator / označava deljenje, pa funkcija vraća količnik a / b."
+      },
+      {
+        tekst: "Kako se pravilno poziva funkcija <code>moja_Funkcija(a, b)</code> za brojeve 10 i 2?",
+        opcije: [
+          { tekst: "moja_Funkcija(10, 2);", tacno: true },
+          { tekst: "function moja_Funkcija(10, 2);", tacno: false },
+          { tekst: "moja_Funkcija[10, 2];", tacno: false },
+          { tekst: "moja_Funkcija(a=10; b=2);", tacno: false }
+        ],
+        objasnjenje: "Funkcija se poziva svojim imenom i argumentima odvojenim zarezom unutar oblih zagrada."
+      },
+      {
+        tekst: "Koja funkcija <code>proizvod_Brojeva</code> prima parametre <code>broj1</code> i <code>broj2</code> i vraća njihov proizvod?",
+        opcije: [
+          { tekst: "function proizvod_Brojeva(broj1, broj2) { return broj1 * broj2; }", tacno: true },
+          { tekst: "function proizvod_Brojeva(broj1, broj2) { return broj1 + broj2; }", tacno: false },
+          { tekst: "function proizvod_Brojeva(broj1, broj2) { alert(broj1 * broj2); }", tacno: false },
+          { tekst: "function proizvod_Brojeva { return broj1 * broj2; }", tacno: false }
+        ],
+        objasnjenje: "Za množenje se koristi operator *, a rezultat se vraća naredbom return."
+      },
+      {
+        tekst: "Koja funkcija <code>zbir_Brojeva</code> prima parametre <code>broj1</code> i <code>broj2</code> i vraća njihov zbir?",
+        opcije: [
+          { tekst: "function zbir_Brojeva(broj1, broj2) { return broj1 + broj2; }", tacno: true },
+          { tekst: "function zbir_Brojeva(broj1, broj2) { broj1 + broj2; }", tacno: false },
+          { tekst: "var zbir_Brojeva = (broj1 + broj2);", tacno: false },
+          { tekst: "function zbir_Brojeva(broj1, broj2) { return broj1 x broj2; }", tacno: false }
+        ],
+        objasnjenje: "Bez ključne reči return funkcija ne bi vratila izračunati zbir."
+      },
+      {
+        tekst: "Kako se pravilno definišu promenljive: celobrojna <code>ceoBroj = 3</code>, znakovna <code>pravaRec = 'dobar dan'</code> i decimalna <code>realanBroj = 2.5</code>?",
+        opcije: [
+          { tekst: "var ceoBroj = 3; var pravaRec = 'dobar dan'; var realanBroj = 2.5;", tacno: true },
+          { tekst: "int ceoBroj = 3; string pravaRec = 'dobar dan'; float realanBroj = 2.5;", tacno: false },
+          { tekst: "var ceoBroj = 3; var pravaRec = dobar dan; var realanBroj = 2,5;", tacno: false },
+          { tekst: "ceoBroj := 3; pravaRec := 'dobar dan'; realanBroj := 2.5;", tacno: false }
+        ],
+        objasnjenje: "U JS-u se promenljive deklarišu sa var/let/const, stringovi idu pod navodnike, a decimalni zarez je tačka (2.5)."
+      },
+      {
+        tekst: "Šta vraća funkcija <code>prompt('Unesite broj:')</code> kada korisnik unese broj 5?",
+        opcije: [
+          { tekst: "Tekstualnu vrednost (string) '5', koju je potrebno pretvoriti u broj", tacno: true },
+          { tekst: "Automatski ceo broj (number) 5 spreman za sabiranje", tacno: false },
+          { tekst: "Logičku vrednost true", tacno: false },
+          { tekst: "Niz od 5 elemenata", tacno: false }
+        ],
+        objasnjenje: "Funkcija prompt() uvek vraća string, pa bez pretvaranja 5 + 5 daje '55' umesto 10."
+      },
+      {
+        tekst: "Kojom funkcijom tekstualni unos iz <code>prompt()</code> pretvaramo u broj (uključujući i decimalne brojeve)?",
+        opcije: [
+          { tekst: "Number(...) ili parseFloat(...)", tacno: true },
+          { tekst: "toString(...)", tacno: false },
+          { tekst: "alert(...)", tacno: false },
+          { tekst: "toLowerCase(...)", tacno: false }
+        ],
+        objasnjenje: "Funkcije Number() i parseFloat() pretvaraju string u numeričku vrednost."
+      },
+      {
+        tekst: "Koji HTML događaj (atribut) na dugmetu <code>&lt;button&gt;</code> pokreće JavaScript funkciju <code>izracunaj()</code> klikom miša?",
+        opcije: [
+          { tekst: "onclick=\"izracunaj()\"", tacno: true },
+          { tekst: "onhover=\"izracunaj()\"", tacno: false },
+          { tekst: "onload=\"izracunaj()\"", tacno: false },
+          { tekst: "onsubmit=\"izracunaj\"", tacno: false }
+        ],
+        objasnjenje: "Atribut onclick izvršava zadatu JavaScript funkciju kada korisnik klikne na element."
+      },
+      {
+        tekst: "Kako se u JavaScript-u upisuje rezultat u tekstualno polje (textbox) koje ima <code>id=\"rezultat\"</code>?",
+        opcije: [
+          { tekst: "document.getElementById('rezultat').value = zbir;", tacno: true },
+          { tekst: "document.getElementById('rezultat').innerHTML = zbir;", tacno: false },
+          { tekst: "document.getElementById('rezultat').text = zbir;", tacno: false },
+          { tekst: "alert('rezultat') = zbir;", tacno: false }
+        ],
+        objasnjenje: "Za <input type='text'> elemente vrednost se čita i upisuje preko svojstva .value."
+      },
+      {
+        tekst: "Koji izraz ispravno izračunava <strong>aritmetičku sredinu</strong> dva broja <code>a</code> i <code>b</code>?",
+        opcije: [
+          { tekst: "(a + b) / 2", tacno: true },
+          { tekst: "a + b / 2", tacno: false },
+          { tekst: "(a * b) / 2", tacno: false },
+          { tekst: "(a + b) * 2", tacno: false }
+        ],
+        objasnjenje: "Zbog prioriteta operacija neophodne su zagrade: prvo se sabiraju a i b, pa se zbir deli sa 2."
+      },
+      {
+        tekst: "Koji izraz u JavaScript-u izračunava <strong>zbir kvadrata</strong> dva broja <code>a</code> i <code>b</code>?",
+        opcije: [
+          { tekst: "a * a + b * b", tacno: true },
+          { tekst: "(a + b) * 2", tacno: false },
+          { tekst: "a * 2 + b * 2", tacno: false },
+          { tekst: "(a + b) * (a + b)", tacno: false }
+        ],
+        objasnjenje: "Kvadrat broja je a * a (ili a ** 2), pa je zbir kvadrata a * a + b * b."
+      },
+      {
+        tekst: "Šta će prikazati <code>alert(zbir)</code> ako su korisnici preko <code>prompt()</code> uneli 4 i 6, a nismo koristili <code>Number()</code>?",
+        opcije: [
+          { tekst: "46 (spojeni stringovi umesto matematičkog zbira)", tacno: true },
+          { tekst: "10", tacno: false },
+          { tekst: "24", tacno: false },
+          { tekst: "NaN", tacno: false }
+        ],
+        objasnjenje: "Operator + nad stringovima '4' i '6' vrši nadovezivanje (konkatenaciju) i daje '46'."
+      },
+      {
+        tekst: "Ako funkcija nema naredbu <code>return</code>, šta ona vraća kao rezultat kada je pozovemo?",
+        opcije: [
+          { tekst: "undefined", tacno: true },
+          { tekst: "0", tacno: false },
+          { tekst: "null", tacno: false },
+          { tekst: "false", tacno: false }
+        ],
+        objasnjenje: "Svaka JavaScript funkcija koja ne sadrži return automatski vraća vrednost undefined."
+      },
+      {
+        tekst: "Šta će ispisati sledeći kod?<pre>var niz = [10, 20, 30, 40];\nniz.pop();\ndocument.write(niz.length);</pre>",
+        opcije: [
+          { tekst: "3", tacno: true },
+          { tekst: "4", tacno: false },
+          { tekst: "30", tacno: false },
+          { tekst: "40", tacno: false }
+        ],
+        objasnjenje: "Metoda pop() uklanja poslednji element (40), pa u nizu ostaju 3 elementa."
+      }
+    ];
+
+    let izabranaPitanja = [];
+    let korisnickiOdgovori = [];
+    let tajmerInterval = null;
+    let preostaloSekundi = 6 * 60; // 8 minuta
+
+    // Fisher-Yates algoritam za mešanje niza
+    function promesajNiz(niz) {
+      const kopija = [...niz];
+      for (let i = kopija.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [kopija[i], kopija[j]] = [kopija[j], kopija[i]];
+      }
+      return kopija;
+    }
+
+    function zapocniTest() {
+      const imeInput = document.getElementById("ime-ucenika").value.trim();
+      const imeUcenika = imeInput !== "" ? imeInput : "Učenik";
+
+      document.getElementById("prikaz-ucenika").textContent = imeUcenika;
+      document.getElementById("rez-ucenik").textContent = "Učenik: " + imeUcenika;
+
+      // Izaberi 15 nasumičnih pitanja i promešaj njihove opcije
+      const promesanaBaza = promesajNiz(bazaPitanja).slice(0, 15);
+      izabranaPitanja = promesanaBaza.map(p => ({
+        tekst: p.tekst,
+        opcije: promesajNiz(p.opcije),
+        objasnjenje: p.objasnjenje
+      }));
+
+      korisnickiOdgovori = new Array(izabranaPitanja.length).fill(null);
+
+      // Prikaz ekrana testa
+      document.getElementById("ekran-pocetak").classList.add("hidden");
+      document.getElementById("test-header").classList.remove("hidden");
+      document.getElementById("ekran-test").classList.remove("hidden");
+
+      prikaziSvaPitanja();
+      pokreniTajmer();
+    }
+
+    function prikaziSvaPitanja() {
+      const kontejner = document.getElementById("lista-svih-pitanja");
+      kontejner.innerHTML = "";
+
+      const slova = ["a", "b", "c", "d"];
+
+      izabranaPitanja.forEach((pitanje, qIndex) => {
+        const kartica = document.createElement("div");
+        kartica.className = "pitanje-kartica";
+        kartica.id = `kartica_${qIndex}`;
+
+        let opcijeHTML = "";
+        pitanje.opcije.forEach((opcija, oIndex) => {
+          opcijeHTML += `
+            <label class="opcija-label" id="label_${qIndex}_${oIndex}">
+              <input type="radio" name="pitanje_${qIndex}" value="${oIndex}" 
+                     onchange="izaberiOdgovor(${qIndex}, ${oIndex})">
+              <span><strong>${slova[oIndex]})</strong> ${opcija.tekst}</span>
+            </label>
+          `;
+        });
+
+        kartica.innerHTML = `
+          <div class="pitanje-tekst">${qIndex + 1}. ${pitanje.tekst}</div>
+          <div class="opcije-lista">${opcijeHTML}</div>
+        `;
+
+        kontejner.appendChild(kartica);
+      });
+    }
+
+    function izaberiOdgovor(qIndex, oIndex) {
+      korisnickiOdgovori[qIndex] = oIndex;
+
+      // Označi karticu kao odgovorenu
+      const kartica = document.getElementById(`kartica_${qIndex}`);
+      kartica.classList.add("odgovoreno");
+
+      // Ažuriraj vizuelni stil izabrane opcije
+      for (let i = 0; i < 4; i++) {
+        const lbl = document.getElementById(`label_${qIndex}_${i}`);
+        if (lbl) {
+          lbl.classList.toggle("izabrana", i === oIndex);
+        }
+      }
+
+      // Ažuriraj brojač u zaglavlju
+      const brojOdgovorenih = korisnickiOdgovori.filter(odg => odg !== null).length;
+      document.getElementById("brojac-odgovorenih").textContent = 
+        `Odgovoreno: ${brojOdgovorenih} / ${izabranaPitanja.length}`;
+    }
+
+    function pokreniTajmer() {
+      const tajmerEl = document.getElementById("tajmer");
+      tajmerInterval = setInterval(() => {
+        preostaloSekundi--;
+
+        const min = Math.floor(preostaloSekundi / 60);
+        const sek = preostaloSekundi % 60;
+        tajmerEl.textContent = `${String(min).padStart(2, "0")}:${String(sek).padStart(2, "0")}`;
+
+        if (preostaloSekundi <= 60) {
+          tajmerEl.classList.add("danger");
+        }
+
+        if (preostaloSekundi <= 0) {
+          clearInterval(tajmerInterval);
+          zavrsiTest();
+        }
+      }, 1000);
+    }
+
+    function potvrdiPredaju() {
+      const neodgovoreno = korisnickiOdgovori.filter(odg => odg === null).length;
+      if (neodgovoreno > 0) {
+        const potvrda = confirm(`Niste odgovorili na ${neodgovoreno} pitanja. Da li ste sigurni da želite da predate test?`);
+        if (!potvrda) return;
+      }
+      zavrsiTest();
+    }
+
+    function izracunajOcenu(procenat) {
+     /* if (procenat >= 85) return { ocena: 5, tekst: "Odličan (5)", boja: "#16a34a" };*/
+      if (procenat >= 95) return { ocena: 4, tekst: "Vrlo dobar (4)", boja: "#2563eb" };
+      if (procenat >= 75) return { ocena: 3, tekst: "Dobar (3)", boja: "#d97706" };
+      if (procenat >= 50) return { ocena: 2, tekst: "Dovoljan (2)", boja: "#ea580c" };
+      return { ocena: 1, tekst: "Nedovoljan (1)", boja: "#dc2626" };
+    }
+
+    function zavrsiTest() {
+      clearInterval(tajmerInterval);
+
+      document.getElementById("test-header").classList.add("hidden");
+      document.getElementById("ekran-test").classList.add("hidden");
+      document.getElementById("ekran-rezultati").classList.remove("hidden");
+      window.scrollTo(0, 0);
+
+      let brojTacnih = 0;
+      const pregledKontejner = document.getElementById("pregled-odgovora");
+      pregledKontejner.innerHTML = "";
+
+      izabranaPitanja.forEach((pitanje, index) => {
+        const izabraniIdx = korisnickiOdgovori[index];
+        const tacanIdx = pitanje.opcije.findIndex(o => o.tacno);
+        const jeTacno = izabraniIdx === tacanIdx;
+
+        if (jeTacno) brojTacnih++;
+
+        const korisnickiTekst = izabraniIdx !== null 
+          ? pitanje.opcije[izabraniIdx].tekst 
+          : "<em>Nije odgovoreno</em>";
+        const tacanTekst = pitanje.opcije[tacanIdx].tekst;
+
+        const stavka = document.createElement("div");
+        stavka.className = `pregled-stavka ${jeTacno ? "pregled-tacno" : "pregled-netacno"}`;
+        stavka.innerHTML = `
+          <div style="font-weight: 600; margin-bottom: 8px;">${index + 1}. ${pitanje.tekst}</div>
+          <div>Vaš odgovor: <strong style="color: ${jeTacno ? "#16a34a" : "#dc2626"}">${korisnickiTekst}</strong></div>
+          ${!jeTacno ? `<div style="margin-top: 4px;">Tačan odgovor: <strong style="color: #16a34a">${tacanTekst}</strong></div>` : ""}
+          <div class="objasnjenje"><strong>Objašnjenje:</strong> ${pitanje.objasnjenje}</div>
+        `;
+        pregledKontejner.appendChild(stavka);
+      });
+
+      const procenat = Math.round((brojTacnih / izabranaPitanja.length) * 100);
+      const rezultatOcena = izracunajOcenu(procenat);
+
+      const ocenaBedz = document.getElementById("rez-ocena");
+      ocenaBedz.textContent = rezultatOcena.tekst;
+      ocenaBedz.style.backgroundColor = rezultatOcena.boja;
+
+      document.getElementById("rez-statistika").innerHTML = 
+        `Tačnih odgovora: <strong>${brojTacnih} / ${izabranaPitanja.length}</strong> (${procenat}%)`;
+    }
+  </script>
+</body>
+</html>
